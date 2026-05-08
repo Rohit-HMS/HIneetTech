@@ -189,7 +189,7 @@ export default function Home() {
                 <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#2563EB]/08 rounded-full blur-[60px] group-hover:bg-[#2563EB]/16 transition-all duration-700" />
                 <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#2563EB]/0 to-transparent group-hover:via-[#2563EB]/40 transition-all duration-700" />
 
-                <span className="text-sm font-bold tracking-widest text-[#94A3B8] uppercase mb-6 block">{card.num}</span>
+                <span className="text-sm font-bold tracking-widest text-[#94A3B8] uppercase mb-6 block"></span>
                 <h3 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8 relative z-10 text-[#FFFFFF] group-hover:text-glow-blue transition-all duration-500">
                   {card.title}
                 </h3>
