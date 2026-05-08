@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Scene from "@/components/canvas/Scene";
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
@@ -20,7 +19,7 @@ const storytellingCards = [
 
   },
   {
-    title: "Connect. Engage. Convert.",
+    title: "Engage. Convert.",
     desc: "Build stronger customer relationships through AI-powered communication platforms.",
 
   },
@@ -48,9 +47,9 @@ export default function Home() {
   const scrollSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let ctx = gsap.context(() => {
+    const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray(".story-card");
-      let mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
 
       mm.add("(min-width: 768px)", () => {
         gsap.to(cards, {
@@ -178,13 +177,13 @@ export default function Home() {
           </h2>
         </div>
 
-        <div className="flex py-32 w-[400vw] md:w-[200vw] items-stretch">
+        <div className="flex py-20 md:py-24 w-[400vw] md:w-[200vw] items-stretch">
           {storytellingCards.map((card, i) => (
             <div
               key={i}
               className="story-card w-screen md:w-[50vw] px-4 md:px-12 flex-shrink-0 flex items-stretch"
             >
-              <div className="glass-card p-12 md:p-20 rounded-[2.5rem] w-full max-w-5xl group relative overflow-hidden flex flex-col">
+              <div className="glass-card p-8 md:p-12 rounded-[2.5rem] w-full max-w-5xl group relative overflow-hidden flex flex-col max-h-[60vh]">
                 {/* Hover glow */}
                 <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#2563EB]/08 rounded-full blur-[60px] group-hover:bg-[#2563EB]/16 transition-all duration-700" />
                 <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#2563EB]/0 to-transparent group-hover:via-[#2563EB]/40 transition-all duration-700" />

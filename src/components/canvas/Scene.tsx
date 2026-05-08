@@ -6,20 +6,22 @@ import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useTheme } from "@/components/layout/ThemeProvider";
 
+const generateParticles = (count: number) => {
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 28;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 28;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 28;
+  }
+  return positions;
+};
+
 function ParticleField({ theme }: { theme: "dark" | "light" }) {
   const count = 800;
   const mesh = useRef<THREE.Points>(null);
   const particleColor = theme === "dark" ? "#2563EB" : "#94A3B8";
 
-  const particlesPosition = useMemo(() => {
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 28;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 28;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 28;
-    }
-    return positions;
-  }, [count]);
+  const particlesPosition = useMemo(() => generateParticles(count), [count]);
 
   useFrame((state) => {
     if (mesh.current) {
