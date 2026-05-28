@@ -17,9 +17,9 @@ const generateParticles = (count: number) => {
 };
 
 function ParticleField({ theme }: { theme: "dark" | "light" }) {
-  const count = 800;
+  const count = 4480;
   const mesh = useRef<THREE.Points>(null);
-  const particleColor = theme === "dark" ? "#2563EB" : "#94A3B8";
+  const particleColor = theme === "dark" ? "#1D4ED8" : "#2563EB";
 
   const particlesPosition = useMemo(() => generateParticles(count), [count]);
 
@@ -39,7 +39,7 @@ function ParticleField({ theme }: { theme: "dark" | "light" }) {
         sizeAttenuation={true}
         depthWrite={false}
         blending={THREE.NormalBlending}
-        opacity={theme === "dark" ? 0.35 : 0.28}
+        opacity={theme === "dark" ? 0.45 : 0.52}
       />
     </Points>
   );
@@ -50,15 +50,15 @@ function FloatingObjects({ theme }: { theme: "dark" | "light" }) {
     color: theme === "dark" ? "#0A0A0A" : "#F8FAFC",
     metalness: 0.1,
     roughness: theme === "dark" ? 0.05 : 0.2,
-    transmission: theme === "dark" ? 0.92 : 0.72,
-    thickness: theme === "dark" ? 2.5 : 1.4,
+    transmission: theme === "dark" ? 0.78 : 0.58,
+    thickness: theme === "dark" ? 2.2 : 1.1,
     envMapIntensity: theme === "dark" ? 2 : 1.1,
     clearcoat: 1,
     clearcoatRoughness: 0.05,
     emissive: theme === "dark" ? "#2563EB" : "#60A5FA",
     emissiveIntensity: theme === "dark" ? 0.03 : 0.015,
     transparent: true,
-    opacity: theme === "dark" ? 0.85 : 0.74,
+    opacity: theme === "dark" ? 0.95 : 0.88,
   });
 
   return (

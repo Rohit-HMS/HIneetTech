@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import LenisProvider from "@/components/layout/LenisProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import LoadingScreen from "@/components/ui/LoadingScreen";
+import Scene from "@/components/canvas/Scene";
 
-const inter = Inter({
+import { Instrument_Sans } from "next/font/google";
+
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-instrument",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -44,17 +47,18 @@ export default function RootLayout({
   `;
 
   return (
-    <html lang="en" className={`${inter.variable} font-sans`} suppressHydrationWarning>
+    <html lang="en" className={`${instrumentSans.variable} font-sans`} suppressHydrationWarning>
       <head>
-        <Script id="theme-bootstrap" strategy="beforeInteractive">{themeBootstrap}</Script>
+        <Script id="theme-bootstrap" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
-      <body className="antialiased bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-500">
+      <body className="antialiased bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200" suppressHydrationWarning>
         <ThemeProvider>
           <div className="noise-bg"></div>
           {/* Ambient background */}
           <div className="fixed inset-0 z-[-1] page-bg pointer-events-none" />
           {/* Subtle grid overlay */}
           <div className="fixed inset-0 z-[-1] grid-overlay opacity-100 pointer-events-none" />
+          <Scene />
           <LenisProvider>
             <LoadingScreen />
             <Navbar />

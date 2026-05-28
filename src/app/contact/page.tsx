@@ -2,11 +2,16 @@
 
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Instrument_Sans } from "next/font/google";
+import { LiaLinkedin } from "react-icons/lia";
+
+const instrumentSans = Instrument_Sans({ subsets: ["latin"] });
 
 const contactInfo = [
-  { icon: MapPin, label: "HeadQuarter", value: "3-CH-1, Prabhat Nagar, Sector 5, Hiran Magri, Udaipur - 313001, Rajasthan" },
-  { icon: Mail, label: "General Inquiries", value: "hineettechprivatelimited@gmail.com" },
-  { icon: Phone, label: "Phone", value: "+91 9664134872" },
+  { icon: MapPin, label: "HeadQuarter", value: "Sudarshan Enclave, Sector 3,\nUdaipur, Rajasthan 313001, India.", href: "https://maps.google.com/?q=Sudarshan+Enclave,+Sector+3,+Udaipur,+Rajasthan+313001,+India" },
+  { icon: Mail, label: "General Inquiries", value: "hineettechprivatelimited@gmail.com", href: "https://mail.google.com/mail/?view=cm&fs=1&to=hineettechprivatelimited@gmail.com" },
+  { icon: Phone, label: "Phone", value: "+91 9664134872", href: "tel:+919664134872" },
+  { icon: LiaLinkedin, label: "Linkedin", value: "Hineet Tech Pvt. Ltd", href: "https://www.linkedin.com/company/hineet-tech-pvt-ltd/" },
 ];
 
 export default function Contact() {
@@ -24,10 +29,8 @@ export default function Contact() {
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="md:w-1/2"
         >
-          <span className="text-sm font-bold tracking-widest uppercase text-[#2563EB] mb-4 block">
-            Say Hello
-          </span>
-          <h1 className="text-7xl md:text-9xl font-bold tracking-tighter mb-8 text-[#FFFFFF]">
+
+          <h1 className={`${instrumentSans.className} text-[#FFFFFF] text-5xl md:text-[5.5rem] font-light tracking-wide leading-[1.1] mb-6 drop-shadow-sm`}>
             Let&apos;s <span className="blue-gradient-text italic pr-4">Connect.</span>
           </h1>
           <p className="text-2xl text-[#737373] font-medium leading-relaxed mb-16 max-w-md">
@@ -35,36 +38,27 @@ export default function Contact() {
           </p>
 
           <div className="space-y-8">
-            {contactInfo.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex items-start gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-[#171717] border border-[#262626] flex items-center justify-center flex-shrink-0">
+            {contactInfo.map(({ icon: Icon, label, value, href }) => (
+              <a 
+                key={label} 
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noreferrer noopener" : undefined}
+                className="flex items-start gap-5 group cursor-pointer"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-[#171717] border border-[#262626] flex items-center justify-center flex-shrink-0 group-hover:bg-[#2563EB]/10 group-hover:border-[#2563EB]/30 transition-all duration-200">
                   <Icon size={20} className="text-[#2563EB]" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#2563EB] mb-1 tracking-wide uppercase">{label}</h4>
-                  <p className="text-[#737373] text-lg leading-relaxed whitespace-pre-line">{value}</p>
+                  <h4 className="text-sm font-bold text-[#2563EB] mb-1 tracking-wide uppercase group-hover:text-[var(--text-primary)] transition-colors duration-200">{label}</h4>
+                  <p className="text-[#737373] text-lg leading-relaxed whitespace-pre-line group-hover:text-[#A3A3A3] transition-colors duration-200">{value}</p>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
 
           {/* Social links */}
-          <div className="flex gap-4 mt-12">
-                {[
-                  { label: "LinkedIn", href: "https://www.linkedin.com/company/hineet-tech-pvt-ltd/" },
-                  { label: "Instagram", href: "https://www.instagram.com/hineet.tech?igsh=NnpleXFnYjkycmt0&utm_source=qr" },
-                ].map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target={social.href.startsWith("http") ? "_blank" : undefined}
-                    rel={social.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                    className="px-5 py-2.5 rounded-xl bg-[#0A0A0A] border border-[#262626] text-sm font-semibold text-[#A3A3A3] hover:border-[#2563EB]/40 hover:text-[#2563EB] hover:shadow-[0_4px_16px_rgba(37,99,235,0.12)] transition-all duration-300 pointer-events-auto relative z-50"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-          </div>
+
         </motion.div>
 
         {/* Right: Form */}
@@ -75,7 +69,7 @@ export default function Contact() {
           className="md:w-1/2"
         >
           <div className="glass-card p-10 rounded-[2.5rem] border border-[#262626] shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
-            <h2 className="text-2xl font-bold text-[#FFFFFF] mb-8 tracking-tight">Send us a message</h2>
+            <h2 className={`${instrumentSans.className} text-[#FFFFFF] text-3xl md:text-4xl font-light tracking-wide leading-[1.1] mb-8 drop-shadow-sm`}>Send us a message</h2>
             <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
@@ -127,7 +121,7 @@ export default function Contact() {
                 type="submit"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="w-full py-5 mt-2 blue-gradient-btn text-white rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-[0_8px_32px_rgba(37,99,235,0.35)] hover:shadow-[0_16px_48px_rgba(37,99,235,0.5)] transition-all duration-500"
+                className="w-full py-5 mt-2 blue-gradient-btn text-white rounded-2xl font-bold text-lg flex items-center justify-center gap-3 shadow-[0_8px_32px_rgba(37,99,235,0.35)] hover:shadow-[0_16px_48px_rgba(37,99,235,0.5)] transition-all duration-200"
               >
                 <Send size={20} />
                 Send Message

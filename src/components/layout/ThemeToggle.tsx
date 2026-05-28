@@ -10,7 +10,7 @@ export default function ThemeToggle() {
   return (
     <motion.button
       onClick={toggleTheme}
-      className="fixed bottom-6 left-6 z-[100] flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--text-primary)] shadow-[0_14px_40px_rgba(37,99,235,0.16)] backdrop-blur-2xl transition-all duration-500 hover:border-[var(--accent-primary)]"
+      className="fixed bottom-6 left-6 z-[100] flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--text-primary)] shadow-[0_14px_40px_rgba(37,99,235,0.16)] backdrop-blur-2xl transition-all duration-200 hover:border-[var(--accent-primary)]"
       whileHover={{ scale: 1.08, y: -1 }}
       whileTap={{ scale: 0.94 }}
       aria-label="Toggle theme"

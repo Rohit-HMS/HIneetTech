@@ -1,40 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-secondary: var(--bg-secondary);
-  --color-bg-soft: var(--bg-soft);
-  --color-surface-primary: var(--surface-primary);
-  --color-glass-bg: var(--glass-bg);
-  --color-glass-border: var(--glass-border);
-  
-  --color-accent-primary: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-glow: var(--accent-glow);
-  
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  
-  --font-sans: var(--font-inter);
-}
+/* Theme variables mapping (removed invalid @theme rule) */
 
 :root {
   color-scheme: dark;
   --bg-primary: #050505;
-  --bg-secondary: #0B1120;
-  --bg-soft: #111827;
-  --surface-primary: rgba(17, 24, 39, 0.82);
+  --bg-secondary: #0A0A0A;
+  --bg-soft: #161616;
+  --surface-primary: rgba(26, 26, 26, 0.85);
   --surface-secondary: rgba(10, 10, 10, 0.76);
   --accent-primary: #2563EB;
   --accent-secondary: #60A5FA;
   --accent-soft: #93C5FD;
   --accent-glow: #60A5FA;
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
+  --text-primary: #FFFFFF;
+  --text-secondary: #737373;
+  --text-muted: #525252;
   --grey-element: #374151;
   --grey-grid: rgba(37, 99, 235, 0.04);
   --glass-bg: rgba(255, 255, 255, 0.05);
@@ -53,17 +35,17 @@
 .dark {
   color-scheme: dark;
   --bg-primary: #050505;
-  --bg-secondary: #0B1120;
-  --bg-soft: #111827;
-  --surface-primary: rgba(17, 24, 39, 0.82);
+  --bg-secondary: #0A0A0A;
+  --bg-soft: #161616;
+  --surface-primary: rgba(26, 26, 26, 0.85);
   --surface-secondary: rgba(10, 10, 10, 0.76);
   --accent-primary: #2563EB;
   --accent-secondary: #60A5FA;
   --accent-soft: #93C5FD;
   --accent-glow: #60A5FA;
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
+  --text-primary: #FFFFFF;
+  --text-secondary: #737373;
+  --text-muted: #525252;
   --grey-element: #374151;
   --grey-grid: rgba(37, 99, 235, 0.04);
   --glass-bg: rgba(255, 255, 255, 0.05);
@@ -116,11 +98,11 @@ html {
 body {
   color: var(--text-primary);
   background: var(--bg-primary);
-  font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans), 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* Lenis Recommended CSS */
@@ -171,7 +153,7 @@ html.lenis, html.lenis body {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
   transform: translateZ(0);
 }
@@ -211,6 +193,12 @@ html.lenis, html.lenis body {
 
 .blue-gradient-btn:hover {
   box-shadow: 0 0 40px rgba(37,99,235,0.35), 0 8px 24px rgba(37,99,235,0.25);
+}
+
+button,
+a,
+[role="button"] {
+  transition-duration: 180ms;
 }
 
 /* Premium page background */
@@ -375,6 +363,23 @@ html.lenis, html.lenis body {
 [data-theme="light"] .group-hover\:text-\[\#FFFFFF\] {
   color: var(--text-primary) !important;
 }
+
+[data-theme="light"] .hover\:text-\[\#60A5FA\]:hover,
+[data-theme="light"] .group-hover\:text-\[\#60A5FA\] {
+  color: var(--accent-primary) !important;
+}
+
+/* Ensure blue-accent buttons adapt to theme: white text on light theme, black text on dark theme */
+[data-theme="light"] .blue-gradient-btn {
+  color: white !important;
+}
+
+[data-theme="dark"] .blue-gradient-btn {
+  color: #000000 !important;
+}
+
+
+
 
 [data-theme="light"] .bg-\[\#262626\] {
   background-color: var(--grey-element) !important;

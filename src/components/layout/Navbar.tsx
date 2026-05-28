@@ -20,6 +20,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
+import { useTheme } from "./ThemeProvider";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -33,12 +34,23 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const pathname = usePathname();
+  const { theme } = useTheme();
+  const isDarkTheme = theme === "dark";
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const currentScrollY = window.scrollY;
+
+      setScrolled(currentScrollY > 20);
+      setHiddenOnScroll(currentScrollY > 80 && currentScrollY > lastScrollY);
+      lastScrollY = currentScrollY;
     };
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -47,9 +59,12 @@ export default function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 w-full z-50 transition-all duration-700 ease-in-out",
+          "fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-in-out transform-gpu",
+          hiddenOnScroll ? "-translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100",
           scrolled
-            ? "py-3 glass-navbar shadow-[0_4px_30px_rgba(15,23,42,0.06)]"
+            ? isDarkTheme
+              ? "py-3 bg-black border-b border-white/10 shadow-sm"
+              : "py-3 bg-white border-b border-gray-200 shadow-sm"
             : "py-6 bg-transparent"
         )}
       >
@@ -59,7 +74,7 @@ export default function Navbar() {
             <motion.div
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
-              className="flex items-center gap-3 text-xl font-bold tracking-tighter text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors duration-300"
+              className="flex items-center gap-3 group"
             >
               <Image
                 src="/logo.png"
@@ -67,9 +82,16 @@ export default function Navbar() {
                 width={36}
                 height={36}
                 priority
-                className="h-9 w-9 rounded-full object-cover"
+                className="h-9 w-9 object-cover"
               />
-              HINEET TECH <span className="text-xs font-semibold tracking-widest text-[var(--text-muted)] ml-1 uppercase">Private Limited</span>
+              <div className="flex flex-col justify-center leading-none mt-0.5">
+                <span className="text-[1.15rem] font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors duration-300">
+                  HINEET TECH
+                </span>
+                <span className="text-[0.6rem] font-semibold tracking-[0.2em] text-[var(--text-muted)] mt-1 uppercase">
+                  PRIVATE LIMITED
+                </span>
+              </div>
             </motion.div>
           </Link>
 
@@ -83,7 +105,7 @@ export default function Navbar() {
                   href={link.href}
                   className={cn(
                     "relative text-sm font-medium transition-colors group py-1",
-                    isActive ? "text-[var(--accent-primary)]" : "text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
+                    isActive ? "text-[var(--accent-primary)]" : "text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
                   )}
                 >
                   {link.name}
@@ -98,7 +120,7 @@ export default function Navbar() {
             })}
 
             <Link href="/contact">
-            
+
             </Link>
           </nav>
 
@@ -134,10 +156,16 @@ export default function Navbar() {
                 width={56}
                 height={56}
                 priority
-                className="h-14 w-14 rounded-full object-cover"
+                className="h-14 w-14 rounded-full object-cover mb-4"
               />
-              <div className="mt-4 text-3xl font-bold tracking-tighter text-[var(--text-primary)]">HINEET TECH</div>
-              <div className="text-xs font-semibold tracking-widest text-[var(--text-muted)] uppercase mt-1">Private Limited</div>
+              <div className="flex flex-col items-center leading-none">
+                <span className="text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+                  HINEET TECH
+                </span>
+                <span className="text-xs font-semibold tracking-[0.2em] text-[var(--text-muted)] mt-2 uppercase">
+                  PRIVATE LIMITED
+                </span>
+              </div>
             </div>
 
             {navLinks.map((link, i) => (
